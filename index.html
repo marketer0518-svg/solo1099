@@ -282,8 +282,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-bet
     </div>
     <div class="buy">
       <div class="price">$29 <small>one time</small></div>
-      <a class="buybtn" href="#" id="pack-link" data-pending="true" rel="noopener">Get the Solo1099 pack</a>
-      <div class="fine" id="pack-note">Instant download · 30-day refund</div>
+      <a class="buybtn" href="https://sololedger2026.gumroad.com/l/solo1099-1099-nec-ledger-2026" id="pack-link" target="_blank" rel="noopener">Get the Solo1099 pack — $29</a>
+      <div class="fine" id="pack-note">Instant download on Gumroad · 30-day refund</div>
     </div>
   </div>
 
@@ -536,13 +536,10 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-bet
   });
   document.getElementById("print").addEventListener("click", function(){ window.print(); });
 
-  // pack link: filled in when the product page is live
+  // pack link points at the live Gumroad product page
   var link = document.getElementById("pack-link");
-  if(link.getAttribute("data-pending") === "true"){
-    link.addEventListener("click", function(e){
-      e.preventDefault();
-      document.getElementById("pack-note").textContent = "Product page opens at launch — the free checker above works without it.";
-    });
+  if(link && !link.getAttribute("data-pending")){
+    document.getElementById("pack-note").textContent = "Instant download on Gumroad · 30-day refund";
   }
 
   var days = daysTo();
